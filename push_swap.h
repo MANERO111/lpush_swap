@@ -1,84 +1,57 @@
-#ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#ifndef PUSH_SWAP
+# define PUSH_SWAP
 
-# include <stdlib.h>
-# include <unistd.h>
+#include "Libft/libft.h"
+// just for test
+#include <stdlib.h>
 
-# define STRAT_SIMPLE   1
-# define STRAT_MEDIUM   2
-# define STRAT_COMPLEX  3
-# define STRAT_ADAPTIVE 4
-
-typedef struct s_node
+typedef enum e_options
 {
-	int				value;
-	int				index;
-	struct s_node	*next;
-	struct s_node	*prev;
-}	t_node;
+	SIMPLE,
+    MEDIUM,
+    COMPLEX,
+    ADAPTIVE
+}	t_options;
 
-typedef struct s_stack
+typedef struct s_flags
 {
-	t_node		*top;
-	t_node		*bottom;
-	int			size;
-}	t_stack;
+	t_options	strategy;
+}	t_flags;
 
-typedef struct s_info
-{
-	int		strategy;
-	char	*strat_name;
-	char	*complexity;
-	double	disorder;
-	int		bench ;
-	int		sa;
-	int		sb;
-	int		ss;
-	int		pa;
-	int		pb;
-	int		ra;
-	int		rb;
-	int		rr;
-	int		rra;
-	int		rrb;
-	int		rrr;
-	int		total;
-}	t_info;
+/******************** OPERATIONS *********************************/
+void    swap_a(t_list *first_node);
+void    swap_b(t_list *first_node);
+void    swap_ab(t_list *stack_a, t_list *stack_b,
+    void (*swap_a)(t_list *), void (*swap_b)(t_list *));
 
-char	**ft_split(char const *s, char c);
-t_node	*ft_lstnew(int value);
-int		ft_atoi(const char *nptr, int *n);
-void	ft_lstadd_back(t_stack *lst, t_node *new);
-char	*ft_strdup(const char *s);
-size_t	ft_strlen(const char *str);
-void	ft_putstr_fd(char *s, int fd);
-void	parser(char **av, int ac, t_stack *a, t_info *info);
-int		ft_validate(t_stack *a, char *str );
-void	init(t_stack *a, t_stack *b);
-void	ft_index_stack(t_node *a);
-double	ft_disorder(t_node *a);
-int		is_sorted(t_node *a);
-size_t	size_of_stack(t_stack *a);
-void	free_split(char **str);
-void	free_stack(t_node *a);
-int		ft_strcmp(const char *s1, const char *s2);
-void	ft_putnbr_fd(int nb, int fd);
-void	print_bench(t_info *info);
-void	ft_error(t_stack *a, char **str);
-void	sa(t_stack *a, t_info *info, int print);
-void	sb(t_stack *b, t_info *info, int print);
-void	ss(t_stack *a, t_stack *b, t_info *info, int print);
-void	pa(t_stack *a, t_stack *b, t_info *info, int print);
-void	pb(t_stack *a, t_stack *b, t_info *info, int print);
-void	ra(t_stack *a, t_info *info, int print);
-void	rb(t_stack *b, t_info *info, int print);
-void	rr(t_stack *a, t_stack *b, t_info *info, int print);
-void	rra(t_stack *a, t_info *info, int print);
-void	rrb(t_stack *b, t_info *info, int print);
-void	rrr(t_stack *a, t_stack *b, t_info *info, int print);
-void	ft_chunk_sort(t_stack *a, t_stack *b, t_info *info);
-void	simple(t_stack *a, t_stack *b, t_info *info);
-void	sort_three(t_stack *a, t_info *info);
-void	ft_radix(t_stack *a, t_stack *b, t_info *info);
+void    push_a(t_list **stack_a, t_list **stack_b);
+void    push_b(t_list **stack_a, t_list **stack_b);
+
+void    rotate_a(t_list **first);
+void    rotate_b(t_list **first);
+void    rotate_ab(t_list **stack_a, t_list **stack_b,
+    void (*rotate_a)(t_list **), void (*rotate_b)(t_list **));
+
+void    reverse_rotate_a(t_list **first);
+void    reverse_rotate_b(t_list **stack_b);
+void    reverse_rotate_ab(t_list **stack_a, t_list **stack_b,
+    void (*reverse_rotate_a)(t_list **), void (*reverse_rotate_b)(t_list **));
+
+/*************************** Utils ********************************/
+
+// we don't need it
+void	print_stack_content(void *content);
+void	ft_setrank(t_list *stack_a);
+int		ft_ranknode(t_list *stack_a, int number);
+t_list	*creat_fill_stack(t_list  *stack_a, int argc, char **argv);
+float   compute_disorder(t_list *stack_a);
+int		check_flags(char *str, t_flags *option);
+int		parse_numbers(int argc, char **argv, t_list **stack_a);
+
+/************************* ALGORITHMS SORT ****************************/
+size_t	selection_sort(t_list **stack_a, t_list **stack_b);
+size_t    radix_sort(t_list **stack_a, t_list **stack_b);
+
+/**********************************************************************/
 
 #endif
