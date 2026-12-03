@@ -25,38 +25,34 @@ void	parse(int ac, char **av, t_stack *a)
 }
 
 
-int execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
+int execute(char *op, t_stack *a, t_stack *b, t_info *info)
 {
 	if(!a || !op)
 		return (0);
-	while (op)
-	{
-		if(ft_strcmp(op->ops, "sa\n") == 0)
-			sa(a, info, 0);
-		else if (ft_strcmp(op->ops, "sb\n") == 0)
-			sb(b, info, 0);
-		else if (ft_strcmp(op->ops, "ss\n") == 0)
-			ss(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "ra\n") == 0)
-			ra(a, info, 0);
-		else if (ft_strcmp(op->ops, "rb\n") == 0)
-			rb(b, info, 0);
-		else if (ft_strcmp(op->ops, "rr\n") == 0)
-			rr(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "rra\n") == 0)
-			rra(a, info, 0);
-		else if (ft_strcmp(op->ops, "rrb\n") == 0)
-			rrb(b, info, 0);
-		else if (ft_strcmp(op->ops, "rrr\n") == 0)
-			rrr(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "pa\n") == 0)
-			pa(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "pb\n") == 0)
-			pb(a, b, info, 0);
-		else
-			return (0);
-		op = op->next;
-	}
+	if(ft_strcmp(op, "sa\n") == 0)
+		sa(a, info, 0);
+	else if (ft_strcmp(op, "sb\n") == 0)
+		sb(b, info, 0);
+	else if (ft_strcmp(op, "ss\n") == 0)
+		ss(a, b, info, 0);
+	else if (ft_strcmp(op, "ra\n") == 0)
+		ra(a, info, 0);
+	else if (ft_strcmp(op, "rb\n") == 0)
+		rb(b, info, 0);
+	else if (ft_strcmp(op, "rr\n") == 0)
+		rr(a, b, info, 0);
+	else if (ft_strcmp(op, "rra\n") == 0)
+		rra(a, info, 0);
+	else if (ft_strcmp(op, "rrb\n") == 0)
+		rrb(b, info, 0);
+	else if (ft_strcmp(op, "rrr\n") == 0)
+		rrr(a, b, info, 0);
+	else if (ft_strcmp(op, "pa\n") == 0)
+		pa(a, b, info, 0);
+	else if (ft_strcmp(op, "pb\n") == 0)
+		pb(a, b, info, 0);
+	else
+		return (0);
 	return (1);
 }
 

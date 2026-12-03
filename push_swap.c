@@ -93,24 +93,24 @@ void	dispatch_strategy(t_stack *a, t_stack *b, t_info *info)
 	}
 }
 
-int	main(int ac, char **av)
-{
-	t_stack	a;
-	t_stack	b;
-	t_info	info;
+//int	main(int ac, char **av)
+//{
+//	t_stack	a;
+//	t_stack	b;
+//	t_info	info;
 
-	if (ac == 1)
-		return (0);
-	init(&a, &b);
-	init_info(&info);
-	parser(av, ac, &a, &info);
-	if (a.size == 0 || is_sorted(a.top))
-		return (0);
-	ft_index_stack(a.top);
-	info.disorder = ft_disorder(a.top);
-	dispatch_strategy(&a, &b, &info);
-	if (info.bench)
-		print_bench(&info);
-	free_stack(b.top);
-	free_stack(a.top);
-}
+//	if (ac == 1)
+//		return (0);
+//	init(&a, &b);
+//	init_info(&info);
+//	parser(av, ac, &a, &info);
+//	if (a.size == 0 || is_sorted(a.top))
+//		return (0);
+//	ft_index_stack(a.top);
+//	info.disorder = ft_disorder(a.top);
+//	dispatch_strategy(&a, &b, &info);
+//	if (info.bench)
+//		print_bench(&info);
+//	free_stack(b.top);
+//	free_stack(a.top);
+//}

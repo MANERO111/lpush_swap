@@ -41,4 +41,3 @@ void	free_ops(t_ops *a)
 		free(tmp);
 	}
 }
-
