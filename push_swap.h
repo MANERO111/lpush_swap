@@ -4,6 +4,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# define WHITESPACE " \t\n\v\f\r"
 # define STRAT_SIMPLE   1
 # define STRAT_MEDIUM   2
 # define STRAT_COMPLEX  3
@@ -45,7 +46,7 @@ typedef struct s_info
 	int		total;
 }	t_info;
 
-char	**ft_split(char const *s, char c);
+char	**ft_split(char const *s, char *sep);
 t_node	*ft_lstnew(int value);
 int		ft_atoi(const char *nptr, int *n);
 void	ft_lstadd_back(t_stack *lst, t_node *new);
@@ -62,6 +63,7 @@ size_t	size_of_stack(t_stack *a);
 void	free_split(char **str);
 void	free_stack(t_node *a);
 int		ft_strcmp(const char *s1, const char *s2);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 void	ft_putnbr_fd(int nb, int fd);
 void	print_bench(t_info *info);
 void	ft_error(t_stack *a, char **str);

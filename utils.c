@@ -71,27 +71,38 @@ char	*ft_strdup(const char *s)
 	return (ptr);
 }
 
-//size_t	ft_strlen(const char *str)
-//{
-//	size_t	i;
-
-//	i = 0;
-//	while (str[i] != '\0')
-//		i++;
-//	return (i);
-//}
-
-void	free_split(char **str)
+size_t	ft_strlen(const char *str)
 {
-	int	i;
+	size_t	i;
 
-	if (!str)
-		return ;
 	i = 0;
-	while (str[i])
+	while (str[i] != '\0')
+		i++;
+	return (i);
+}
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	size_t	i;
+	char	*p;
+	size_t	slen;
+
+	if (!s)
+		return (ft_strdup(""));
+	slen = ft_strlen(s);
+	if (start >= slen)
+		len = 0;
+	else if (len > slen - start)
+		len = slen - start;
+	i = 0;
+	p = malloc(len + 1);
+	if (p == NULL)
+		return (NULL);
+	while (i < len)
 	{
-		free(str[i]);
+		p[i] = s[start + i];
 		i++;
 	}
-	free(str);
+	p[i] = '\0';
+	return (p);
 }

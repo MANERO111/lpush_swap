@@ -12,105 +12,86 @@
 
 #include "push_swap.h"
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+static void	free_mem(char **arr, size_t i)
 {
-	size_t	i;
-	char	*p;
-	size_t	slen;
-
-	if (!s)
-		return (ft_strdup(""));
-	slen = ft_strlen(s);
-	if (start >= slen)
-		len = 0;
-	else if (len > slen - start)
-		len = slen - start;
-	i = 0;
-	p = malloc(len + 1);
-	if (p == NULL)
-		return (NULL);
-	while (i < len)
-	{
-		p[i] = s[start + i];
-		i++;
-	}
-	p[i] = '\0';
-	return (p);
+	while (i > 0)
+		free(arr[--i]);
+	free(arr);
 }
 
-static size_t	count_words(char const *s, char c)
+static int	is_space(char *sp, char c)
 {
-	size_t	count;
-	size_t	i;
-
-	i = 0;
-	count = 0;
-	while (s[i])
+	while(*sp)
 	{
-		while (s[i] && s[i] == c)
-			i++;
-		if (s[i])
+		if (c == *sp)
+			return (1);
+		sp++;
+	}
+	return (0);
+}
+
+static size_t	count_words(char const *str, char *sep)
+{
+	int	count;
+
+	count = 0;
+	while (*str)
+	{
+		while (is_space(sep, *str))
+			str++;
+		if (*str)
+		{
 			count++;
-		while (s[i] && s[i] != c)
-			i++;
+			while (*str && !is_space(sep, *str))
+				str++;
+		}
 	}
 	return (count);
 }
 
-static void	free_ft_split(char **ptr, size_t n)
+static char	*put_words(char const **s, char *sep, char **arr, size_t i)
 {
-	size_t	i;
+	char		*str;
+	char const	*end;
 
-	i = 0;
-	if (!ptr)
-		return ;
-	while (i < n)
+	while (is_space(sep, **s))
+		(*s)++;
+	end = *s;
+	while (*end && !is_space(sep, *end))
+		end++;
+	str = ft_substr(*s, 0, end - *s);
+	if (!str)
 	{
-		free(ptr[i]);
-		i++;
+		free_mem(arr, i);
+		return (NULL);
 	}
-	free(ptr);
+	*s = end;
+	return (str);
 }
 
-static int	fill_split(char **ptr, char const *s, char c)
+char	**ft_split(char const *s, char *sep)
 {
+	char	**arr;
+	char	**tmp;
+	size_t	size;
 	size_t	i;
-	size_t	j;
-	size_t	k;	
-
-	i = 0;
-	j = 0;
-	while (s[j])
-	{
-		while (s[j] == c && s[j])
-			j++;
-		k = j;
-		while (s[j] != c && s[j])
-			j++;
-		if (j > k)
-		{
-			ptr[i] = ft_substr(s, k, j - k);
-			if (!ptr[i++])
-			{
-				free_ft_split(ptr, i - 1);
-				return (0);
-			}
-		}
-	}
-	ptr[i] = NULL;
-	return (1);
-}
-
-char	**ft_split(char const *s, char c)
-{
-	char	**ptr;
 
 	if (!s)
 		return (NULL);
-	ptr = malloc((count_words(s, c) + 1) * sizeof(char *));
-	if (!ptr)
+	size = count_words(s, sep) + 1;
+	arr = malloc(size * sizeof(char *));
+	if (!arr)
 		return (NULL);
-	if (!fill_split(ptr, s, c))
-		return (NULL);
-	return (ptr);
+	tmp = arr;
+	i = 0;
+	while (i < size - 1)
+	{
+		*tmp = put_words(&s, sep, arr, i);
+		if (!*tmp)
+			return (NULL);
+		tmp++;
+		i++;
+	}
+	*tmp = NULL;
+	return (arr);
 }

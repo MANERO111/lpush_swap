@@ -43,15 +43,6 @@ void	ft_lstadd_back(t_stack *lst, t_node *new)
 	lst->size++;
 }
 
-void	ft_error(t_stack *a, char **str)
-{
-	if (a && a->top)
-		free_stack(a->top);
-	free_split(str);
-	ft_putstr_fd("Error\n", 2);
-	exit(1);
-}
-
 int	is_sorted(t_node *a)
 {
 	t_node	*next;
@@ -66,16 +57,4 @@ int	is_sorted(t_node *a)
 		a = a->next;
 	}
 	return (1);
-}
-
-void	free_stack(t_node *a)
-{
-	t_node	*tmp;
-
-	while (a)
-	{
-		tmp = a;
-		a = a->next;
-		free(tmp);
-	}
 }

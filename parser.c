@@ -93,7 +93,7 @@ void	parser(char **av, int ac, t_stack *a, t_info *info)
 			i++;
 		else
 		{
-			s = ft_split(av[i], ' ');
+			s = ft_split(av[i], WHITESPACE);
 			if (!s || *s == NULL)
 				ft_error(a, s);
 			j = 0;
