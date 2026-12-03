@@ -37,8 +37,8 @@ void	parse(int ac, char **av, t_stack *a)
 	}
 }
 
- int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
- {
+int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+{
 	if (ft_strcmp(op, "ra\n") == 0)
 		ra(a, info, 0);
 	else if (ft_strcmp(op, "rb\n") == 0)
@@ -58,7 +58,7 @@ void	parse(int ac, char **av, t_stack *a)
 	else
 		return (0);
 	return (1);
- }
+}
 
 int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
 {
@@ -72,12 +72,11 @@ int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
 			sb(b, info, 0);
 		else if (ft_strcmp(op->ops, "ss\n") == 0)
 			ss(a, b, info, 0);
-		else if(!complete_exec(op->ops, a, b, info))
+		else if (!complete_exec(op->ops, a, b, info))
 			return (0);
 		op = op->next;
 	}
 	return (1);
-	
 }
 
 int	read_and_execute(t_stack *a, t_stack *b, t_info *info)

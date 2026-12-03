@@ -21,7 +21,7 @@ static void	free_mem(char **arr, size_t i)
 
 static int	is_space(char *sp, char c)
 {
-	while(*sp)
+	while (*sp)
 	{
 		if (c == *sp)
 			return (1);
