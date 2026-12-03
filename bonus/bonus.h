@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# define WHITESPACE " \t\n\v\f\r"
 
 typedef struct s_node
 {
@@ -58,7 +59,7 @@ typedef struct s_info
 	int		total;
 }	t_info;
 
-char	**ft_split(char const *s, char c);
+char	**ft_split(char const *s, char *sep);
 int		ft_atoi(const char *nptr, int *n);
 char	*ft_strdup(const char *s);
 int		ft_validate(t_stack *a, char *str );

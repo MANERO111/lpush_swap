@@ -13,10 +13,13 @@
 NAME = push_swap
 BONUS = checker
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror -g 
 
 SRC = init.c bench.c disorder.c ft_chunk.c ft_pops.c ft_radix.c ft_rops.c ft_rrops.c ft_simple.c \
 		ft_sops.c ft_split.c push_swap.c parser.c sort_tiny.c stack_utils.c utils.c free_mem.c
+BONUS_SRC = init.c bench.c disorder.c ft_rops.c ft_rrops.c ft_sops.c ft_pops.c ft_split.c parser.c stack_utils.c \
+		utils.c free_mem.c bonus/bonus.c bonus/bonus_helper.c bonus/gnl/get_next_line.c \
+		bonus/gnl/get_next_line_utils.c
 
 OBJS = $(SRC:.c=.o)
 
@@ -43,4 +46,4 @@ fclean : clean
 
 re : fclean all
 
-.PHONY : all bonus clean fclean re
+.PHONY : all clean fclean re

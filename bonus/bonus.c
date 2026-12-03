@@ -23,7 +23,7 @@ void	parse(int ac, char **av, t_stack *a)
 	while (i < ac)
 	{
 		j = 0;
-		s = ft_split(av[i], ' ');
+		s = ft_split(av[i], WHITESPACE);
 		if (!s || !s[0])
 			ft_error(a, s);
 		while (s[j])
@@ -37,22 +37,9 @@ void	parse(int ac, char **av, t_stack *a)
 	}
 }
 
-// int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
-// {
-	
-// }
-
-int	execute(char *op, t_stack *a, t_stack *b, t_info *info)
-{
-	if (!a || !op)
-		return (0);
-	if (ft_strcmp(op, "sa\n") == 0)
-		sa(a, info, 0);
-	else if (ft_strcmp(op, "sb\n") == 0)
-		sb(b, info, 0);
-	else if (ft_strcmp(op, "ss\n") == 0)
-		ss(a, b, info, 0);
-	else if (ft_strcmp(op, "ra\n") == 0)
+ int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+ {
+	if (ft_strcmp(op, "ra\n") == 0)
 		ra(a, info, 0);
 	else if (ft_strcmp(op, "rb\n") == 0)
 		rb(b, info, 0);
@@ -71,6 +58,26 @@ int	execute(char *op, t_stack *a, t_stack *b, t_info *info)
 	else
 		return (0);
 	return (1);
+ }
+
+int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
+{
+	if (!a || !op)
+		return (0);
+	while (op)
+	{
+		if (ft_strcmp(op->ops, "sa\n") == 0)
+			sa(a, info, 0);
+		else if (ft_strcmp(op->ops, "sb\n") == 0)
+			sb(b, info, 0);
+		else if (ft_strcmp(op->ops, "ss\n") == 0)
+			ss(a, b, info, 0);
+		else if(!complete_exec(op->ops, a, b, info))
+			return (0);
+		op = op->next;
+	}
+	return (1);
+	
 }
 
 int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
@@ -90,14 +97,10 @@ int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 			return (0);
 		lst_addb(&ops, new);
 	}
-	while (ops)
+	if (!execute(ops, a, b, info))
 	{
-		if (!execute(ops->ops, a, b, info))
-		{
-			free_ops(ops);
-			return (0);
-		}
-		ops = ops->next;
+		free_ops(ops);
+		return (0);
 	}
 	free_ops(ops);
 	return (1);
