@@ -72,6 +72,21 @@ char	*ft_strdup(const char *s)
 }
 
 size_t	ft_strlen(const char *str)
+<<<<<<< HEAD
+=======
+{
+	size_t	i;
+
+	if (!str)
+		return (0);
+	i = 0;
+	while (str[i] != '\0')
+		i++;
+	return (i);
+}
+
+void	free_split(char **str)
+>>>>>>> e760b0ad8301dde4671d4c84b8ef4b15497de550
 {
 	size_t	i;
 

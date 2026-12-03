@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 13:40:20 by aakioud           #+#    #+#             */
+/*   Updated: 2026/12/03 13:40:20 by aakioud          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -82,5 +94,7 @@ void	ft_chunk_sort(t_stack *a, t_stack *b, t_info *info);
 void	simple(t_stack *a, t_stack *b, t_info *info);
 void	sort_three(t_stack *a, t_info *info);
 void	ft_radix(t_stack *a, t_stack *b, t_info *info);
+void	init_info(t_info *i);
+void	init(t_stack *a, t_stack *b);
 
 #endif

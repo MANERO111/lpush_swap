@@ -1,81 +1,93 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bonus.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 13:23:35 by aakioud           #+#    #+#             */
+/*   Updated: 2026/12/03 13:31:11 by aakioud          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "bonus.h"
 #include <stdio.h>
 
 void	parse(int ac, char **av, t_stack *a)
 {
-	int i = 1;
-	int j;
-	char **s;
+	int		i;
+	int		j;
+	char	**s;
 
+	i = 1;
 	while (i < ac)
 	{
 		j = 0;
-		s = ft_split(av[i],' ');
+		s = ft_split(av[i], ' ');
 		if (!s || !s[0])
 			ft_error(a, s);
 		while (s[j])
 		{
 			if (!ft_validate(a, av[i]))
-				ft_error(a,s);
+				ft_error(a, s);
 			j++;
 		}
 		free_split(s);
 		i++;
-	}	
+	}
+}
+int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+{
+	
 }
 
-
-int execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
+int	execute(char *op, t_stack *a, t_stack *b, t_info *info)
 {
-	if(!a || !op)
+	if (!a || !op)
 		return (0);
-	while (op)
-	{
-		if(ft_strcmp(op->ops, "sa\n") == 0)
-			sa(a, info, 0);
-		else if (ft_strcmp(op->ops, "sb\n") == 0)
-			sb(b, info, 0);
-		else if (ft_strcmp(op->ops, "ss\n") == 0)
-			ss(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "ra\n") == 0)
-			ra(a, info, 0);
-		else if (ft_strcmp(op->ops, "rb\n") == 0)
-			rb(b, info, 0);
-		else if (ft_strcmp(op->ops, "rr\n") == 0)
-			rr(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "rra\n") == 0)
-			rra(a, info, 0);
-		else if (ft_strcmp(op->ops, "rrb\n") == 0)
-			rrb(b, info, 0);
-		else if (ft_strcmp(op->ops, "rrr\n") == 0)
-			rrr(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "pa\n") == 0)
-			pa(a, b, info, 0);
-		else if (ft_strcmp(op->ops, "pb\n") == 0)
-			pb(a, b, info, 0);
-		else
-			return (0);
-		op = op->next;
-	}
+	if (ft_strcmp(op, "sa\n") == 0)
+		sa(a, info, 0);
+	else if (ft_strcmp(op, "sb\n") == 0)
+		sb(b, info, 0);
+	else if (ft_strcmp(op, "ss\n") == 0)
+		ss(a, b, info, 0);
+	else if (ft_strcmp(op, "ra\n") == 0)
+		ra(a, info, 0);
+	else if (ft_strcmp(op, "rb\n") == 0)
+		rb(b, info, 0);
+	else if (ft_strcmp(op, "rr\n") == 0)
+		rr(a, b, info, 0);
+	else if (ft_strcmp(op, "rra\n") == 0)
+		rra(a, info, 0);
+	else if (ft_strcmp(op, "rrb\n") == 0)
+		rrb(b, info, 0);
+	else if (ft_strcmp(op, "rrr\n") == 0)
+		rrr(a, b, info, 0);
+	else if (ft_strcmp(op, "pa\n") == 0)
+		pa(a, b, info, 0);
+	else if (ft_strcmp(op, "pb\n") == 0)
+		pb(a, b, info, 0);
+	else
+		return (0);
 	return (1);
 }
 
-int read_and_execute(t_stack *a, t_stack *b, t_info *info)
+int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 {
-	t_ops *ops;
-	t_ops *new;
-	char *line;
-	
+	t_ops	*ops;
+	t_ops	*new;
+	char	*line;
+
 	ops = NULL;
 	while (1)
 	{
 		line = get_next_line(0);
 		if (!line)
-			break;
+			break ;
 		new = op_add(line);
-		if(!new)
+		if (!new)
 			return (0);
-		lst_addb(&ops,new);
+		lst_addb(&ops, new);
 	}
 	while (ops)
 	{
@@ -90,25 +102,26 @@ int read_and_execute(t_stack *a, t_stack *b, t_info *info)
 	return (1);
 }
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_stack a;
-	t_stack b;
+	t_stack	a;
+	t_stack	b;
 	t_info	info;
+
 	init(&a, &b);
 	init_info(&info);
 	parse(ac, av, &a);
-  	ft_index_stack(a.top);
+	ft_index_stack(a.top);
 	if (!read_and_execute(&a, &b, &info))
 	{
 		free_stack(a.top);
-		write(2,"Error\n",6);
+		write(2, "Error\n", 6);
 		return (0);
 	}
 	if (is_sorted(a.top) && b.size == 0)
-    	printf("OK\n");
+		ft_putstr_fd("OK\n", 1);
 	else
-		printf("KO\n");
+		ft_putstr_fd("KO\n", 1);
 	free_stack(a.top);
 	return (0);
 }
