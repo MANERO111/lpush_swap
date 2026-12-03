@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bonus.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:23:35 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/03 13:31:11 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/03 16:41:34 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,11 @@ void	parse(int ac, char **av, t_stack *a)
 		i++;
 	}
 }
-int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
-{
+
+// int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+// {
 	
-}
+// }
 
 int	execute(char *op, t_stack *a, t_stack *b, t_info *info)
 {
