@@ -6,7 +6,7 @@
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:35:01 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/03 13:35:02 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:25:56 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,5 +51,29 @@ void	free_ops(t_ops *a)
 		a = a->next;
 		free(tmp->ops);
 		free(tmp);
+	}
+}
+
+void	parse(int ac, char **av, t_stack *a)
+{
+	int		i;
+	int		j;
+	char	**s;
+
+	i = 1;
+	while (i < ac)
+	{
+		j = 0;
+		s = ft_split(av[i], WHITESPACE);
+		if (!s || !s[0])
+			ft_error(a, s);
+		while (s[j])
+		{
+			if (!ft_validate(a, av[i]))
+				ft_error(a, s);
+			j++;
+		}
+		free_split(s);
+		i++;
 	}
 }

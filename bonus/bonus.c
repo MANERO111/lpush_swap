@@ -3,41 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   bonus.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:23:35 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/03 16:41:34 by yabaadi          ###   ########.fr       */
+/*   Updated: 2026/12/03 22:27:26 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bonus.h"
 #include <stdio.h>
 
-void	parse(int ac, char **av, t_stack *a)
+static int	is_valid_instruction(char *line)
 {
-	int		i;
-	int		j;
-	char	**s;
-
-	i = 1;
-	while (i < ac)
-	{
-		j = 0;
-		s = ft_split(av[i], WHITESPACE);
-		if (!s || !s[0])
-			ft_error(a, s);
-		while (s[j])
-		{
-			if (!ft_validate(a, av[i]))
-				ft_error(a, s);
-			j++;
-		}
-		free_split(s);
-		i++;
-	}
+	return (!ft_strcmp(line, "sa\n") || !ft_strcmp(line, "sb\n")
+		|| !ft_strcmp(line, "ss\n") || !ft_strcmp(line, "pa\n")
+		|| !ft_strcmp(line, "pb\n") || !ft_strcmp(line, "ra\n")
+		|| !ft_strcmp(line, "rb\n") || !ft_strcmp(line, "rr\n")
+		|| !ft_strcmp(line, "rra\n") || !ft_strcmp(line, "rrb\n")
+		|| !ft_strcmp(line, "rrr\n"));
 }
 
-int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+static int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
 {
 	if (ft_strcmp(op, "ra\n") == 0)
 		ra(a, info, 0);
@@ -60,7 +46,7 @@ int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
 	return (1);
 }
 
-int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
+static int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
 {
 	if (!a || !op)
 		return (0);
@@ -79,7 +65,7 @@ int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
 	return (1);
 }
 
-int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
+static int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 {
 	t_ops	*ops;
 	t_ops	*new;
@@ -91,6 +77,12 @@ int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 		line = get_next_line(0);
 		if (!line)
 			break ;
+		if (!is_valid_instruction(line))
+		{
+			free(line);
+			free_ops(ops);
+			return (0);
+		}
 		new = op_add(line);
 		if (!new)
 			return (0);

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+         #
+#    By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 19:00:33 by aakioud           #+#    #+#              #
-#    Updated: 2026/12/03 16:38:38 by yabaadi          ###   ########.fr        #
+#    Updated: 2026/12/03 21:29:03 by aakioud          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ all : $(NAME)
 bonus : $(BONUS)
 
 $(BONUS) : $(B_OBJS)
-	$(CC) $(CFLAGS) $(B_OBJS) -o $(BONUS)
+	$(CC) $(B_OBJS) -o $(BONUS)
 
 $(NAME) : $(OBJS) 
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)

@@ -18,20 +18,26 @@ void	adaptive(t_stack *a, t_stack *b, t_info *info)
 		return ;
 	if (a->size == 2)
 		return (sa(a, info, 1));
-	else if (info->disorder < 0.2 || a->size <= 5)
+	else if (info->disorder < 0.2)
 	{
 		info->complexity = "O(n^2)";
 		simple(a, b, info);
 	}
 	else if (info->disorder >= 0.2 && info->disorder < 0.5)
 	{
-		info->complexity = "O(n*sqrt(n))";
-		ft_chunk_sort(a, b, info);
+		info->complexity = "O(n√n)";
+		if (a->size < 6)
+			simple(a, b, info);
+		else
+			ft_chunk_sort(a, b, info);
 	}
 	else
 	{
 		info->complexity = "O(n log n)";
-		ft_radix(a, b, info);
+		if (a->size < 6)
+			simple(a, b, info);
+		else
+			ft_radix(a, b, info);
 	}
 }
 
