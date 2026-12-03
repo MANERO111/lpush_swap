@@ -71,15 +71,17 @@ char	*ft_strdup(const char *s)
 	return (ptr);
 }
 
-//size_t	ft_strlen(const char *str)
-//{
-//	size_t	i;
+size_t	ft_strlen(const char *str)
+{
+	size_t	i;
 
-//	i = 0;
-//	while (str[i] != '\0')
-//		i++;
-//	return (i);
-//}
+	if (!str)
+		return (0);
+	i = 0;
+	while (str[i] != '\0')
+		i++;
+	return (i);
+}
 
 void	free_split(char **str)
 {

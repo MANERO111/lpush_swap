@@ -1,35 +1,47 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bonus.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 13:23:35 by aakioud           #+#    #+#             */
+/*   Updated: 2026/12/03 13:31:11 by aakioud          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "bonus.h"
 #include <stdio.h>
 
 void	parse(int ac, char **av, t_stack *a)
 {
-	int i = 1;
-	int j;
-	char **s;
+	int		i;
+	int		j;
+	char	**s;
 
+	i = 1;
 	while (i < ac)
 	{
 		j = 0;
-		s = ft_split(av[i],' ');
+		s = ft_split(av[i], ' ');
 		if (!s || !s[0])
 			ft_error(a, s);
 		while (s[j])
 		{
 			if (!ft_validate(a, av[i]))
-				ft_error(a,s);
+				ft_error(a, s);
 			j++;
 		}
 		free_split(s);
 		i++;
-	}	
+	}
 }
 
-
-int execute(char *op, t_stack *a, t_stack *b, t_info *info)
+int	execute(char *op, t_stack *a, t_stack *b, t_info *info)
 {
-	if(!a || !op)
+	if (!a || !op)
 		return (0);
-	if(ft_strcmp(op, "sa\n") == 0)
+	if (ft_strcmp(op, "sa\n") == 0)
 		sa(a, info, 0);
 	else if (ft_strcmp(op, "sb\n") == 0)
 		sb(b, info, 0);
@@ -56,22 +68,22 @@ int execute(char *op, t_stack *a, t_stack *b, t_info *info)
 	return (1);
 }
 
-int read_and_execute(t_stack *a, t_stack *b, t_info *info)
+int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 {
-	t_ops *ops;
-	t_ops *new;
-	char *line;
-	
+	t_ops	*ops;
+	t_ops	*new;
+	char	*line;
+
 	ops = NULL;
 	while (1)
 	{
 		line = get_next_line(0);
 		if (!line)
-			break;
+			break ;
 		new = op_add(line);
-		if(!new)
+		if (!new)
 			return (0);
-		lst_addb(&ops,new);
+		lst_addb(&ops, new);
 	}
 	while (ops)
 	{
@@ -86,25 +98,26 @@ int read_and_execute(t_stack *a, t_stack *b, t_info *info)
 	return (1);
 }
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_stack a;
-	t_stack b;
+	t_stack	a;
+	t_stack	b;
 	t_info	info;
+
 	init(&a, &b);
 	init_info(&info);
 	parse(ac, av, &a);
-  	ft_index_stack(a.top);
+	ft_index_stack(a.top);
 	if (!read_and_execute(&a, &b, &info))
 	{
 		free_stack(a.top);
-		write(2,"Error\n",6);
+		write(2, "Error\n", 6);
 		return (0);
 	}
 	if (is_sorted(a.top) && b.size == 0)
-    	printf("OK\n");
+		ft_putstr_fd("OK\n", 1);
 	else
-		printf("KO\n");
+		ft_putstr_fd("KO\n", 1);
 	free_stack(a.top);
 	return (0);
 }
