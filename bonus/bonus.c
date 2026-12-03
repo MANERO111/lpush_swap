@@ -36,6 +36,10 @@ void	parse(int ac, char **av, t_stack *a)
 		i++;
 	}
 }
+int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+{
+	
+}
 
 int	execute(char *op, t_stack *a, t_stack *b, t_info *info)
 {
