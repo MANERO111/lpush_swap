@@ -6,7 +6,7 @@
 #    By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 19:00:33 by aakioud           #+#    #+#              #
-#    Updated: 2026/12/03 16:25:45 by yabaadi          ###   ########.fr        #
+#    Updated: 2026/12/03 16:38:38 by yabaadi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,8 +15,8 @@ BONUS = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -g
 
-SRC = bench.c disorder.c ft_chunk.c ft_pops.c ft_radix.c ft_rops.c ft_rrops.c ft_simple.c \
-		ft_sops.c ft_split.c push_swap.c parser.c sort_tiny.c stack_utils.c utils.c
+SRC = init.c bench.c disorder.c ft_chunk.c ft_pops.c ft_radix.c ft_rops.c ft_rrops.c ft_simple.c \
+		ft_sops.c ft_split.c push_swap.c parser.c sort_tiny.c stack_utils.c utils.c free_mem.c
 
 OBJS = $(SRC:.c=.o)
 
