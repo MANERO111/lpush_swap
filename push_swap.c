@@ -80,7 +80,10 @@ int	main(int ac, char **av)
 	init_info(&info);
 	parser(av, ac, &a, &info);
 	if (a.size == 0 || is_sorted(a.top))
+	{
+		free_stack(a.top);
 		return (0);
+	}
 	ft_index_stack(a.top);
 	info.disorder = ft_disorder(a.top);
 	dispatch_strategy(&a, &b, &info);

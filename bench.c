@@ -48,13 +48,22 @@ void	ft_putnbr_fd(int nb, int fd)
 static void	print_disorder(double n, int fd)
 {
 	double	d;
-	int		s;
+	int		whole;
+	int		frac;
 
-	d = n * 100;
-	s = (int)((d - (int)d) * 100.0 + 0.5);
-	ft_putnbr_fd((int)d, fd);
+	d = n * 100.0;
+	whole = (int)d;
+	frac = (int)((d - whole) * 100.0 + 0.5);
+	if (frac >= 100)
+	{
+		whole++;
+		frac -= 100;
+	}
+	ft_putnbr_fd(whole, fd);
 	ft_putstr_fd(".", fd);
-	ft_putnbr_fd((int)s, fd);
+	if (frac < 10)
+		ft_putstr_fd("0", fd);
+	ft_putnbr_fd(frac, fd);
 	ft_putstr_fd("%\n", fd);
 }
 

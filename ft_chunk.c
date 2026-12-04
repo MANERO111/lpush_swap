@@ -14,11 +14,14 @@
 
 int	count_chunk_size(int n)
 {
-	if (n <= 100)
-		return (15);
-	if (n <= 500)
-		return (30);
-	return (45);
+	int	i;
+
+	if (n <= 1)
+		return (1);
+	i = 1;
+	while (i <= n / i)
+		i++;
+	return (i - 1);
 }
 
 int	find_max_pos(t_stack *b)
