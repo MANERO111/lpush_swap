@@ -6,7 +6,7 @@
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:23:35 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/03 22:27:26 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:34:04 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
 
 static int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
 {
-	if (!a || !op)
+	if (!a)
 		return (0);
 	while (op)
 	{
@@ -78,11 +78,7 @@ static int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 		if (!line)
 			break ;
 		if (!is_valid_instruction(line))
-		{
-			free(line);
-			free_ops(ops);
-			return (0);
-		}
+			return (bonus_free(line, ops));
 		new = op_add(line);
 		if (!new)
 			return (0);
@@ -103,11 +99,13 @@ int	main(int ac, char **av)
 	t_stack	b;
 	t_info	info;
 
+	if (ac == 1)
+		return (0);
 	init(&a, &b);
 	init_info(&info);
 	parse(ac, av, &a);
 	ft_index_stack(a.top);
-	if (!read_and_execute(&a, &b, &info))
+	if (!read_and_execute(&a, &b, &info) && !is_sorted(a.top))
 	{
 		free_stack(a.top);
 		write(2, "Error\n", 6);
@@ -118,5 +116,6 @@ int	main(int ac, char **av)
 	else
 		ft_putstr_fd("KO\n", 1);
 	free_stack(a.top);
+	free_stack(b.top);
 	return (0);
 }

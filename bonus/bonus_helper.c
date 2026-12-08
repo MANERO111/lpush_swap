@@ -6,7 +6,7 @@
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:35:01 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/03 22:25:56 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:35:02 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,4 +76,12 @@ void	parse(int ac, char **av, t_stack *a)
 		free_split(s);
 		i++;
 	}
+}
+
+int	bonus_free(char *line, t_ops *ops)
+{
+	if (line)
+		free(line);
+	free_ops(ops);
+	return (0);
 }

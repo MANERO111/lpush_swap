@@ -6,7 +6,7 @@
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:12:30 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/03 22:26:24 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:34:37 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,5 +91,6 @@ t_ops	*op_add(char *op);
 void	free_ops(t_ops *a);
 void	parse(int ac, char **av, t_stack *a);
 void	ft_putstr_fd(char *s, int fd);
+int		bonus_free(char *line, t_ops *ops);
 
 #endif

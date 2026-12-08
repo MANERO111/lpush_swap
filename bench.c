@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:37:05 by aakioud           #+#    #+#             */
-/*   Updated: 2026/11/30 17:29:13 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/07 14:10:53 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,13 +95,13 @@ static void	print_ops_numbers(t_info *info)
 
 void	print_bench(t_info *info)
 {
-	ft_putstr_fd("disorder: ", 2);
+	ft_putstr_fd("[bench] disorder: ", 2);
 	print_disorder(info->disorder, 2);
-	ft_putstr_fd("strategy: ", 2);
+	ft_putstr_fd("[bench] strategy: ", 2);
 	ft_putstr_fd(info->strat_name, 2);
 	ft_putstr_fd(" / ", 2);
 	ft_putstr_fd(info->complexity, 2);
-	ft_putstr_fd("\ntotal_ops: ", 2);
+	ft_putstr_fd("\n[bench] total_ops: ", 2);
 	ft_putnbr_fd(info->total, 2);
 	print_ops_numbers(info);
 }
