@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "bonus.h"
-#include <stdio.h>
 
 static int	is_valid_instruction(char *line)
 {
@@ -81,7 +80,7 @@ static int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 			return (bonus_free(line, ops));
 		new = op_add(line);
 		if (!new)
-			return (0);
+			return (bonus_free(line, ops));
 		lst_addb(&ops, new);
 	}
 	if (!execute(ops, a, b, info))
@@ -105,7 +104,7 @@ int	main(int ac, char **av)
 	init_info(&info);
 	parse(ac, av, &a);
 	ft_index_stack(a.top);
-	if (!read_and_execute(&a, &b, &info) && !is_sorted(a.top))
+	if (!read_and_execute(&a, &b, &info))
 	{
 		free_stack(a.top);
 		write(2, "Error\n", 6);

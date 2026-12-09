@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# define BUFFER_SIZE 42
 # define WHITESPACE " \t\n\v\f\r"
 
 typedef struct s_node

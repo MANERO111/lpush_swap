@@ -69,7 +69,7 @@ void	parse(int ac, char **av, t_stack *a)
 			ft_error(a, s);
 		while (s[j])
 		{
-			if (!ft_validate(a, av[i]))
+			if (!ft_validate(a, s[j]))
 				ft_error(a, s);
 			j++;
 		}
