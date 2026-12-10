@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bonus.h                                            :+:      :+:    :+:   */
+/*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:12:30 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/07 15:34:37 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/10 12:24:35 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef BONUS_H
-# define BONUS_H
+#ifndef CHECKER_BONUS_H
+# define CHECKER_BONUS_H
 
 # include <stdlib.h>
 # include <unistd.h>
@@ -60,38 +60,40 @@ typedef struct s_info
 	int		total;
 }	t_info;
 
-char	**ft_split(char const *s, char *sep);
-int		ft_atoi(const char *nptr, int *n);
-char	*ft_strdup(const char *s);
-int		ft_validate(t_stack *a, char *str );
 void	init(t_stack *a, t_stack *b);
+char	**ft_split(char const *s, char *sep);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+int		ft_atoi(const char *nptr, int *n);
+void	parse(int ac, char **av, t_stack *a);
+int		ft_validate(t_stack *a, char *str );
+char	*ft_strdup(const char *s);
+void	ft_putstr_fd(char *s, int fd);
+size_t	ft_strlen(const char *str);
 void	ft_index_stack(t_node *a);
 int		is_sorted(t_node *a);
 void	free_split(char **str);
 void	free_stack(t_node *a);
-int		ft_strcmp(const char *s1, const char *s2);
 void	ft_error(t_stack *a, char **str);
-char	*get_next_line(int fd);
-size_t	ft_strlen(const char *str);
-char	*ft_strchr(const char *s, int c);
-char	*ft_strjoin(char *s1, char const *s2);
-void	sa(t_stack *a, t_info *info, int print);
-void	sb(t_stack *b, t_info *info, int print);
-void	ss(t_stack *a, t_stack *b, t_info *info, int print);
-void	pa(t_stack *a, t_stack *b, t_info *info, int print);
-void	pb(t_stack *a, t_stack *b, t_info *info, int print);
-void	ra(t_stack *a, t_info *info, int print);
-void	rb(t_stack *b, t_info *info, int print);
-void	rr(t_stack *a, t_stack *b, t_info *info, int print);
-void	rra(t_stack *a, t_info *info, int print);
-void	rrb(t_stack *b, t_info *info, int print);
-void	rrr(t_stack *a, t_stack *b, t_info *info, int print);
-void	init_info(t_info *i);
+void	free_ops(t_ops *a);
+int		bonus_free(char *line, t_ops *ops);
+t_node	*ft_lstnew(int value);
+void	ft_lstadd_back(t_stack *lst, t_node *new);
 void	lst_addb(t_ops **op, t_ops *new);
 t_ops	*op_add(char *op);
-void	free_ops(t_ops *a);
-void	parse(int ac, char **av, t_stack *a);
-void	ft_putstr_fd(char *s, int fd);
-int		bonus_free(char *line, t_ops *ops);
+int		ft_strcmp(const char *s1, const char *s2);
+char	*get_next_line(int fd);
+char	*ft_strchr(const char *s, int c);
+char	*ft_strjoin(char *s1, char const *s2);
+void	sa(t_stack *a);
+void	sb(t_stack *b);
+void	ss(t_stack *a, t_stack *b);
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+void	ra(t_stack *a);
+void	rb(t_stack *b);
+void	rr(t_stack *a, t_stack *b);
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
 
 #endif

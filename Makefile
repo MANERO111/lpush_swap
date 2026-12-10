@@ -6,7 +6,7 @@
 #    By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 19:00:33 by aakioud           #+#    #+#              #
-#    Updated: 2026/12/03 21:29:03 by aakioud          ###   ########.fr        #
+#    Updated: 2026/12/10 12:07:56 by aakioud          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,9 +17,11 @@ CFLAGS = -Wall -Wextra -Werror -g
 
 SRC = init.c bench.c disorder.c ft_chunk.c ft_pops.c ft_radix.c ft_rops.c ft_rrops.c ft_simple.c \
 		ft_sops.c ft_split.c push_swap.c parser.c sort_tiny.c stack_utils.c utils.c free_mem.c
-BONUS_SRC = init.c bench.c disorder.c ft_rops.c ft_rrops.c ft_sops.c ft_pops.c ft_split.c parser.c stack_utils.c \
-		utils.c free_mem.c bonus/bonus.c bonus/bonus_helper.c bonus/gnl/get_next_line.c \
-		bonus/gnl/get_next_line_utils.c
+		
+BONUS_SRC = bonus/free_mem_bonus.c bonus/ft_pops_bonus.c bonus/ft_rops_bonus.c bonus/ft_rrops_bonus.c \
+		bonus/ft_sops_bonus.c bonus/ft_split_bonus.c bonus/parser_bonus.c bonus/stack_utils_bonus.c bonus/utils_bonus.c \
+		bonus/checker_bonus.c bonus/helper_bonus.c bonus/get_next_line_bonus.c \
+		bonus/get_next_line_utils_bonus.c
 
 OBJS = $(SRC:.c=.o)
 

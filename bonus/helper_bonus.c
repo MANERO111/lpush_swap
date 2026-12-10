@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bonus_helper.c                                     :+:      :+:    :+:   */
+/*   helper_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:35:01 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/07 15:35:02 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:55:17 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "bonus.h"
+#include "checker_bonus.h"
 
 void	lst_addb(t_ops **op, t_ops *new)
 {
@@ -41,47 +41,12 @@ t_ops	*op_add(char *op)
 	return (new);
 }
 
-void	free_ops(t_ops *a)
+int	ft_strcmp(const char *s1, const char *s2)
 {
-	t_ops	*tmp;
+	size_t	i;
 
-	while (a)
-	{
-		tmp = a;
-		a = a->next;
-		free(tmp->ops);
-		free(tmp);
-	}
-}
-
-void	parse(int ac, char **av, t_stack *a)
-{
-	int		i;
-	int		j;
-	char	**s;
-
-	i = 1;
-	while (i < ac)
-	{
-		j = 0;
-		s = ft_split(av[i], WHITESPACE);
-		if (!s || !s[0])
-			ft_error(a, s);
-		while (s[j])
-		{
-			if (!ft_validate(a, s[j]))
-				ft_error(a, s);
-			j++;
-		}
-		free_split(s);
+	i = 0;
+	while (s1[i] && s2[i] && (unsigned char)s1[i] == (unsigned char)s2[i])
 		i++;
-	}
-}
-
-int	bonus_free(char *line, t_ops *ops)
-{
-	if (line)
-		free(line);
-	free_ops(ops);
-	return (0);
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }

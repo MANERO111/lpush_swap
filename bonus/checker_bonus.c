@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bonus.c                                            :+:      :+:    :+:   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:23:35 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/07 15:34:04 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:49:24 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "bonus.h"
+#include "checker_bonus.h"
 
 static int	is_valid_instruction(char *line)
 {
@@ -22,49 +22,49 @@ static int	is_valid_instruction(char *line)
 		|| !ft_strcmp(line, "rrr\n"));
 }
 
-static int	complete_exec(char *op, t_stack *a, t_stack *b, t_info *info)
+static int	complete_exec(char *op, t_stack *a, t_stack *b)
 {
 	if (ft_strcmp(op, "ra\n") == 0)
-		ra(a, info, 0);
+		ra(a);
 	else if (ft_strcmp(op, "rb\n") == 0)
-		rb(b, info, 0);
+		rb(b);
 	else if (ft_strcmp(op, "rr\n") == 0)
-		rr(a, b, info, 0);
+		rr(a, b);
 	else if (ft_strcmp(op, "rra\n") == 0)
-		rra(a, info, 0);
+		rra(a);
 	else if (ft_strcmp(op, "rrb\n") == 0)
-		rrb(b, info, 0);
+		rrb(b);
 	else if (ft_strcmp(op, "rrr\n") == 0)
-		rrr(a, b, info, 0);
+		rrr(a, b);
 	else if (ft_strcmp(op, "pa\n") == 0)
-		pa(a, b, info, 0);
+		pa(a, b);
 	else if (ft_strcmp(op, "pb\n") == 0)
-		pb(a, b, info, 0);
+		pb(a, b);
 	else
 		return (0);
 	return (1);
 }
 
-static int	execute(t_ops *op, t_stack *a, t_stack *b, t_info *info)
+static int	execute(t_ops *op, t_stack *a, t_stack *b)
 {
 	if (!a)
 		return (0);
 	while (op)
 	{
 		if (ft_strcmp(op->ops, "sa\n") == 0)
-			sa(a, info, 0);
+			sa(a);
 		else if (ft_strcmp(op->ops, "sb\n") == 0)
-			sb(b, info, 0);
+			sb(b);
 		else if (ft_strcmp(op->ops, "ss\n") == 0)
-			ss(a, b, info, 0);
-		else if (!complete_exec(op->ops, a, b, info))
+			ss(a, b);
+		else if (!complete_exec(op->ops, a, b))
 			return (0);
 		op = op->next;
 	}
 	return (1);
 }
 
-static int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
+static int	read_and_execute(t_stack *a, t_stack *b)
 {
 	t_ops	*ops;
 	t_ops	*new;
@@ -83,7 +83,7 @@ static int	read_and_execute(t_stack *a, t_stack *b, t_info *info)
 			return (bonus_free(line, ops));
 		lst_addb(&ops, new);
 	}
-	if (!execute(ops, a, b, info))
+	if (!execute(ops, a, b))
 	{
 		free_ops(ops);
 		return (0);
@@ -96,15 +96,13 @@ int	main(int ac, char **av)
 {
 	t_stack	a;
 	t_stack	b;
-	t_info	info;
 
 	if (ac == 1)
 		return (0);
 	init(&a, &b);
-	init_info(&info);
 	parse(ac, av, &a);
 	ft_index_stack(a.top);
-	if (!read_and_execute(&a, &b, &info))
+	if (!read_and_execute(&a, &b))
 	{
 		free_stack(a.top);
 		write(2, "Error\n", 6);
