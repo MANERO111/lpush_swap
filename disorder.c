@@ -34,7 +34,7 @@ void	ft_index_stack(t_node *a)
 	}
 }
 
-double	ft_disorder(t_node *a)
+float	ft_disorder(t_node *a)
 {
 	t_node	*cur;
 	long	mistakes;
@@ -56,5 +56,5 @@ double	ft_disorder(t_node *a)
 	}
 	if (total_pairs == 0)
 		return (0.0);
-	return ((double)mistakes / (double)total_pairs);
+	return ((float)mistakes / (float)total_pairs);
 }

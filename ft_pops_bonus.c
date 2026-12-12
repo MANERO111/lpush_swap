@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pops_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 10:53:24 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/10 10:53:24 by aakioud          ###   ########.fr       */
+/*   Created: 2026/12/11 16:11:13 by yabaadi           #+#    #+#             */
+/*   Updated: 2026/12/11 16:11:13 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-int	push(t_stack *a, t_stack *b)
+static int	push(t_stack *a, t_stack *b)
 {
 	t_node	*a_node;
 	t_node	*b_node;

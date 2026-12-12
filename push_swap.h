@@ -69,7 +69,7 @@ void	parser(char **av, int ac, t_stack *a, t_info *info);
 int		ft_validate(t_stack *a, char *str );
 void	init(t_stack *a, t_stack *b);
 void	ft_index_stack(t_node *a);
-double	ft_disorder(t_node *a);
+float	ft_disorder(t_node *a);
 int		is_sorted(t_node *a);
 size_t	size_of_stack(t_stack *a);
 void	free_split(char **str);

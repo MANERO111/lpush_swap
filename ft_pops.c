@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pops.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 16:59:34 by aakioud           #+#    #+#             */
-/*   Updated: 2026/11/30 16:59:34 by aakioud          ###   ########.fr       */
+/*   Created: 2026/12/11 16:07:45 by yabaadi           #+#    #+#             */
+/*   Updated: 2026/12/11 16:07:45 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	push(t_stack *a, t_stack *b)
+static int	push(t_stack *a, t_stack *b)
 {
 	t_node	*a_node;
 	t_node	*b_node;

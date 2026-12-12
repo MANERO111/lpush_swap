@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort_tiny.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 17:29:50 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/07 15:40:14 by aakioud          ###   ########.fr       */
+/*   Created: 2026/12/11 16:13:32 by yabaadi           #+#    #+#             */
+/*   Updated: 2026/12/11 16:13:34 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort(t_stack *a, t_info *info, int f, int s)
+static void	sort(t_stack *a, t_info *info, int f, int s)
 {
 	int	t;
 

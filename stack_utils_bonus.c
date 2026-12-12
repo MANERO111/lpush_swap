@@ -14,7 +14,7 @@
 
 t_node	*ft_lstnew(int value)
 {
-	t_node	*ptr ;
+	t_node	*ptr;
 
 	ptr = malloc(sizeof(t_node));
 	if (!ptr)

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:03:48 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/10 11:03:57 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/11 08:39:14 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-int	checkdbl(t_node *cur, int n)
+static int	check_dup(t_node *cur, int n)
 {
 	if (!cur)
 		return (0);
@@ -32,7 +32,7 @@ int	ft_validate(t_stack *a, char *str )
 
 	if (ft_atoi(str, &value))
 		return (0);
-	if (checkdbl(a->top, value))
+	if (check_dup(a->top, value))
 		return (0);
 	new = ft_lstnew(value);
 	if (!new)

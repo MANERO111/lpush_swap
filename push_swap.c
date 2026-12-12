@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	adaptive(t_stack *a, t_stack *b, t_info *info)
+static void	adaptive(t_stack *a, t_stack *b, t_info *info)
 {
 	if (!a || !b || a->size < 2 || is_sorted(a->top))
 		return ;
@@ -41,23 +41,23 @@ void	adaptive(t_stack *a, t_stack *b, t_info *info)
 	}
 }
 
-void	dispatch_strategy(t_stack *a, t_stack *b, t_info *info)
+static void	dispatch_strategy(t_stack *a, t_stack *b, t_info *info)
 {
 	if (info->strategy == STRAT_SIMPLE)
 	{
-		info->strat_name = "Simple (Selection Sort)";
+		info->strat_name = "Simple";
 		info->complexity = "O(n^2)";
 		simple(a, b, info);
 	}
 	else if (info->strategy == STRAT_MEDIUM)
 	{
-		info->strat_name = "Medium (Chunk Sort)";
-		info->complexity = "O(n*sqrt(n))";
+		info->strat_name = "Medium";
+		info->complexity = "O(n√n)";
 		ft_chunk_sort(a, b, info);
 	}
 	else if (info->strategy == STRAT_COMPLEX)
 	{
-		info->strat_name = "Complex (Radix Sort)";
+		info->strat_name = "Complex";
 		info->complexity = "O(n log n)";
 		ft_radix(a, b, info);
 	}
@@ -80,17 +80,11 @@ int	main(int ac, char **av)
 	init_info(&info);
 	parser(av, ac, &a, &info);
 	info.disorder = ft_disorder(a.top);
-	if (a.size == 0 || is_sorted(a.top))
-	{
-		if (info.bench)
-			print_bench(&info);
-		free_stack(a.top);
-		return (0);
-	}
 	ft_index_stack(a.top);
 	dispatch_strategy(&a, &b, &info);
 	if (info.bench)
 		print_bench(&info);
 	free_stack(b.top);
 	free_stack(a.top);
+	return (0);
 }

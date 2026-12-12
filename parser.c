@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	checkdbl(t_node *cur, int n)
+static int	check_dup(t_node *cur, int n)
 {
 	if (!cur)
 		return (0);
@@ -32,7 +32,7 @@ int	ft_validate(t_stack *a, char *str )
 
 	if (ft_atoi(str, &value))
 		return (0);
-	if (checkdbl(a->top, value))
+	if (check_dup(a->top, value))
 		return (0);
 	new = ft_lstnew(value);
 	if (!new)
@@ -41,7 +41,7 @@ int	ft_validate(t_stack *a, char *str )
 	return (1);
 }
 
-int	complete_check_flag(char *str, t_info *info)
+static int	complete_check_flag(char *str, t_info *info)
 {
 	if (ft_strcmp(str, "--complex") == 0)
 	{
@@ -61,7 +61,7 @@ int	complete_check_flag(char *str, t_info *info)
 	return (0);
 }
 
-int	check_flag(char *str, t_info *info)
+static int	check_flag(char *str, t_info *info)
 {
 	if (!str || !info)
 		return (0);

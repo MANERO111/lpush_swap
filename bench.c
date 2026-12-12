@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:37:05 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/07 14:10:53 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/11 12:02:34 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,9 @@ void	ft_putnbr_fd(int nb, int fd)
 	write(fd, &c, 1);
 }
 
-static void	print_disorder(double n, int fd)
+static void	print_disorder(float n, int fd)
 {
-	double	d;
+	float	d;
 	int		whole;
 	int		frac;
 
@@ -69,7 +69,7 @@ static void	print_disorder(double n, int fd)
 
 static void	print_ops_numbers(t_info *info)
 {
-	ft_putstr_fd("\n sa:  ", 2);
+	ft_putstr_fd("\n[bench] sa:  ", 2);
 	ft_putnbr_fd(info->sa, 2);
 	ft_putstr_fd("  sb:  ", 2);
 	ft_putnbr_fd(info->sb, 2);
@@ -79,7 +79,7 @@ static void	print_ops_numbers(t_info *info)
 	ft_putnbr_fd(info->pa, 2);
 	ft_putstr_fd("  pb:  ", 2);
 	ft_putnbr_fd(info->pb, 2);
-	ft_putstr_fd("\n ra:  ", 2);
+	ft_putstr_fd("\n[bench] ra:  ", 2);
 	ft_putnbr_fd(info->ra, 2);
 	ft_putstr_fd("  rb:  ", 2);
 	ft_putnbr_fd(info->rb, 2);
@@ -91,6 +91,7 @@ static void	print_ops_numbers(t_info *info)
 	ft_putnbr_fd(info->rrb, 2);
 	ft_putstr_fd("  rrr:  ", 2);
 	ft_putnbr_fd(info->rrr, 2);
+	ft_putstr_fd("\n", 2);
 }
 
 void	print_bench(t_info *info)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:12:30 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/10 12:24:35 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/11 09:50:44 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	init(t_stack *a, t_stack *b);
 char	**ft_split(char const *s, char *sep);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		ft_atoi(const char *nptr, int *n);
+char	*get_next_line(int fd);
 void	parse(int ac, char **av, t_stack *a);
 int		ft_validate(t_stack *a, char *str );
 char	*ft_strdup(const char *s);
@@ -81,7 +82,6 @@ void	ft_lstadd_back(t_stack *lst, t_node *new);
 void	lst_addb(t_ops **op, t_ops *new);
 t_ops	*op_add(char *op);
 int		ft_strcmp(const char *s1, const char *s2);
-char	*get_next_line(int fd);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char *s1, char const *s2);
 void	sa(t_stack *a);

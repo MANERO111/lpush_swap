@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_rops.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 17:04:25 by aakioud           #+#    #+#             */
-/*   Updated: 2026/11/30 17:04:25 by aakioud          ###   ########.fr       */
+/*   Created: 2026/12/11 16:11:59 by yabaadi           #+#    #+#             */
+/*   Updated: 2026/12/11 16:11:59 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	rotate(t_stack *stack)
+static int	rotate(t_stack *stack)
 {
 	t_node	*last;
 	t_node	*first;

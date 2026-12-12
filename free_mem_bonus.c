@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_mem_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yabaadi <yabaadi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:04:27 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/10 11:05:01 by aakioud          ###   ########.fr       */
+/*   Updated: 2026/12/11 06:35:22 by yabaadi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,6 @@ int	bonus_free(char *line, t_ops *ops)
 	if (line)
 		free(line);
 	free_ops(ops);
+	get_next_line(-1);
 	return (0);
 }

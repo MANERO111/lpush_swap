@@ -1,47 +1,52 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_rops_bonus.c                                    :+:      :+:    :+:   */
+/*   ft_sops_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aakioud <aakioud@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 10:58:12 by aakioud           #+#    #+#             */
-/*   Updated: 2026/12/10 10:58:12 by aakioud          ###   ########.fr       */
+/*   Created: 2026/12/10 11:05:55 by aakioud           #+#    #+#             */
+/*   Updated: 2026/12/10 11:05:55 by aakioud          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-int	rotate(t_stack *stack)
+static int	swap(t_stack *stack)
 {
-	t_node	*last;
 	t_node	*first;
+	t_node	*second;
+	t_node	*third;
 
 	if (!stack || stack->size < 2)
 		return (0);
-	last = stack->bottom;
 	first = stack->top;
-	stack->top = first->next;
-	stack->top->prev = NULL;
-	last->next = first;
-	first->prev = last;
-	first->next = NULL;
-	stack->bottom = first;
+	second = first->next;
+	third = second->next;
+	second->next = first;
+	second->prev = NULL;
+	first->prev = second;
+	first->next = third;
+	if (third)
+		third->prev = first;
+	else
+		stack->bottom = first;
+	stack->top = second;
 	return (1);
 }
 
-void	ra(t_stack *a)
+void	sa(t_stack *a)
 {
-	rotate(a);
+	swap(a);
 }
 
-void	rb(t_stack *b)
+void	sb(t_stack *b)
 {
-	rotate(b);
+	swap(b);
 }
 
-void	rr(t_stack *a, t_stack *b)
+void	ss(t_stack *a, t_stack *b)
 {
-	rotate(a);
-	rotate(b);
+	swap(a);
+	swap(b);
 }
